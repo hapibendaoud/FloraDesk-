@@ -1,12 +1,419 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="./output.css" rel="stylesheet">
-    <title>Document</title>
+    <link href="./src/output.css" rel="stylesheet">
+    <title>FloraDesk</title>
 </head>
-<body>
-    
+
+<body class="min-h-screen bg-[#f2f7f4]">
+    <div class="flex min-h-screen">
+        <aside class="lg:flex w-77.5 shrink-0 flex-col bg-forest text-white p-6 sticky top-0 h-screen bg-[#023d0b]">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-lime grid place-items-center">
+                    <svg class="w-6 h-6 text-forest text-[#42f57e]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" />
+                        <path d="M5 19c3-4 6-7 10-9" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-xl font-semibold leading-tight">floradesk</div>
+                    <div class="eyebrow text-[10px]! text-white/50">Grow with clarity</div>
+                </div>
+            </div>
+
+            <div class="eyebrow text-white/50 mt-12 mb-3 px-1">Workspace</div>
+            <nav class="space-y-1.5">
+                <a href="#" class="flex items-center gap-3 rounded-xl bg-white/10 text-lime px-4 py-3 font-medium">
+                    <svg class="w-5 h-5 text-[#42f57e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21v-9" />
+                        <path d="M12 12c0-3 2-5 5-5 0 3-2 5-5 5Z" />
+                        <path d="M12 15c0-2.5-1.5-4-4-4 0 2.500 1.500 4 4 4Z" />
+                        <path d="M8 21h8" />
+                    </svg>
+                    Overview
+                </a>
+                <a href="#inventory"
+                    class="flex items-center gap-3 rounded-xl text-white/80 px-4 py-3 hover:bg-white/5">
+                    <svg class="w-5 h-5 text-[#42f57e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linejoin="round">
+                        <path d="M12 3 4 7.500v9L12 21l8-4.500v-9L12 3Z" />
+                        <path d="M4 7.500 12 12l8-4.500M12 12v9" />
+                    </svg>
+                    Plant inventory
+                    <span id="plant_inventory" class="ml-auto text-sm text-white/60">0</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto">
+                <div class="flex items-center gap-3 border-t border-white/10 mt-6 pt-5">
+                    <div class="w-10 h-10 rounded-full bg-lime text-forest font-bold grid place-items-center">F</div>
+                    <div class="leading-tight">
+                        <div class="text-sm font-semibold">FloraDesk Nursery</div>
+                        <div class="text-xs text-white/50 mt-1">Team workspace</div>
+                    </div>
+                    <span class="ml-auto w-2 h-2 rounded-full bg-lime"></span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 px-5 sm:px-8 lg:px-19 py-10 max-w-375 static">
+
+            <header class="flex flex-wrap items-end justify-between gap-6">
+                <div>
+                    <div class="eyebrow flex items-center gap-2"><span
+                            class="w-1.5 h-1.5 rounded-full bg-ink"></span>Nursery workspace</div>
+                    <h1 class="text-4xl sm:text-[44px] font-semibold tracking-tight mt-5 leading-tight">Your nursery, at
+                        a glance.</h1>
+                    <p class="muted mt-2">A clear view of everything growing at FloraDesk.</p>
+                </div>
+                <div class="flex items-center gap-5">
+                    <div class="text-right leading-tight pr-5 border-r border-(--line)">
+                        <div class="muted text-xs tracking-wide">MON</div>
+                        <div class="font-semibold mt-1.5">Nov 30</div>
+                    </div>
+                    <button id="add_btn" class="flex items-center gap-2 bg-deep hover:bg-white/20 hover:text-white cursor-pointer bg-[#0BF42E] text-black font-bold rounded-xl px-6 py-3.5 transition-colors">
+                        + Add plant
+                    </button>
+                </div>
+            </header>
+
+            <section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mt-10">
+                <div class="card p-6">
+                    <div class="flex justify-between items-start"><span class="eyebrow muted">Plant references</span>
+                        <span class="w-10 h-10 rounded-xl bg-white/10 text-deep grid place-items-center"><svg
+                                class="w-5 h-5 text-[#42f57e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M12 21v-9M12 12c0-3 2-5 5-5 0 3-2 5-5 5ZM12 15c0-2.500-1.500-4-4-4 0 2.500 1.500 4 4 4ZM8 21h8" />
+                            </svg></span>
+                    </div>
+                    <div id="plant_references" class="text-4xl font-semibold mt-6">0</div>
+                    <div class="muted text-sm mt-1.5">Growing varieties</div>
+                </div>
+                <div class="card p-6">
+                    <div class="flex justify-between items-start"><span class="eyebrow muted">Units in stock</span>
+                        <span class="w-10 h-10 rounded-xl bg-white/20 text-[#0f5f8a] grid place-items-center"><svg
+                                class="w-5 h-5 text-[#42f57e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linejoin="round">
+                                <path d="M12 3 4 7.500v9L12 21l8-4.500v-9L12 3ZM4 7.500 12 12l8-4.500M12 12v9" />
+                            </svg></span>
+                    </div>
+                    <div id="Units_in_stock" class="text-4xl font-semibold mt-6">0</div>
+                    <div class="muted text-sm mt-1.5">Across all varieties</div>
+                </div>
+                <div class="card p-6">
+                    <div class="flex justify-between items-start"><span class="eyebrow muted">Inventory value</span>
+                        <span
+                            class="h-8 px-2.5 rounded-lg bg-white/20 text-deep text-xs font-bold grid place-items-center text-[#42f57e]">DH</span>
+                    </div>
+                    <div  class="text-4xl font-medium mt-6">
+                        <span id="Inventory_value" class="text-4xl font-semibold ">0</span> DH
+                    </div>
+                    <div class="muted text-sm mt-1.5">At current unit prices</div>
+                </div>
+                <div class="card p-6 ">
+                    <div class="flex justify-between items-start"><span class="eyebrow muted">Low stock</span>
+                        <span class="w-10 h-10 rounded-xl bg-white/20 text-[#e0502a] grid place-items-center"><svg
+                                class="w-5 h-5 text-[#42f57e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7.500v5.500M12 16.500v.01" />
+                            </svg></span>
+                    </div>
+                    <div id="low_stock" class="text-4xl font-semibold mt-6">0</div>
+                    <div class="muted text-sm mt-1.5">Varieties to replenish</div>
+                </div>
+            </section>
+
+            <section class="gap-5 mt-5">
+                <div
+                    class="rounded-[14px] border border-[#bfe6cf] p-6 bg-linear-to-br from-[#d4f2de] via-[#cdf1ea] to-[#c9f1f8] text-[#0b2e22]">
+                    <div class="flex justify-between items-center">
+                        <span class="eyebrow text-[#34594a]">Local conditions</span>
+                        <span class="eyebrow flex items-center gap-1.5 text-[10px]!"><span
+                                class="w-1.5 h-1.5 rounded-full bg-[#0BF42E]"></span>Live</span>
+                    </div>
+                    <h2 class="text-xl font-semibold mt-3">Weather at the nursery</h2>
+
+                    <form class="flex gap-2.5 mt-4">
+                        <div class="flex-1 flex items-center gap-2.5">
+                            <svg class="w-5 h-5 shrink-0 text-[#34594a]" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z" />
+                                <circle cx="12" cy="10" r="2.500" />
+                            </svg>
+                            <input type="text" value="safi" aria-label="City"
+                                class="w-full h-11 rounded-lg border border-[#a9d9bd] bg-white/50 px-4 text-sm outline-none focus:ring-2 focus:ring-deep/40">
+                        </div>
+                        <button type="submit" aria-label="Search"
+                            class="w-11 h-11 rounded-lg bg-white/50 border border-[#a9d9bd] grid place-items-center hover:bg-white/80">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.500-3.500" />
+                            </svg>
+                        </button>
+                    </form>
+
+                    <div class="flex items-center gap-5 mt-5">
+                        <div class="w-19.5 h-19.5 rounded-2xl bg-white/60 grid place-items-center">
+                            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round">
+                                <circle cx="12" cy="12" r="4" />
+                                <path
+                                    d="M12 2v2.500M12 19.500V22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M2 12h2.500M19.500 12H22M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm text-[#34594a]">Safi, Marrakesh-Safi · Morocco</div>
+                            <div class="flex items-end gap-6">
+                                <div class="text-[52px] font-semibold leading-none mt-1">18°</div>
+                                <div class="text-sm text-[#34594a] pb-1.5">Clear skies</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6 text-sm mt-4 text-[#34594a]">
+                        <span class="flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8" />
+                            </svg><b class="font-medium text-ink">15</b> km/h</span>
+                        <span class="flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11Z" />
+                            </svg><b class="font-medium text-ink">0</b> mm rain</span>
+                    </div>
+
+                    <div class="border-t border-[#a9d9bd] mt-5 pt-4 flex items-center gap-2.5 text-sm font-medium">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M12 21v-8M12 13c0-3 2-5 5-5 0 3-2 5-5 5ZM12 16c0-2-1.500-3.500-4-3.500 0 2 1.500 3.500 4 3.500Z" />
+                        </svg>
+                        Mild conditions — a good day for routine checks.
+                    </div>
+                </div>
+            </section>
+
+            <section id="inventory" class="mt-12">
+                <div class="eyebrow muted">Your collection</div>
+                <h2 class="text-2xl font-semibold mt-2 flex items-center gap-3">Plant inventory <span
+                        class="text-xs bg-white/20 text-deep rounded-md px-2 py-1">8</span></h2>
+
+                <div class="flex flex-col lg:flex-row lg:items-end gap-3 mt-6">
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                        <!-- Search Input -->
+                        <input type="text" placeholder="Search plants by name..." aria-label="Search plants by name"
+                            class="w-full h-11.5 rounded-xl border border-(--line) text-green bg-white pl-11 pr-4 text-sm outline-none focus:border-deep/40 text-black">
+                    </div>
+
+                    <div class="flex flex-wrap sm:flex-nowrap items-end gap-3">
+                        <div class="flex-1 sm:w-44">
+                            <label for="category-filter" class="block text-xs font-medium muted mb-1.5">Category</label>
+                            <div class="relative">
+                                <select id="category-filter"
+                                    class="w-full h-11.5 appearance-none rounded-xl border border-(--line) text-black bg-white pl-4 pr-10 text-sm font-semibold outline-none cursor-pointer focus:border-deep/40">
+                                    <option value="all">All categories</option>
+                                    <option value="succulent">Succulent</option>
+                                    <option value="aromatic">Aromatic</option>
+                                    <option value="houseplant">Houseplant</option>
+                                    <option value="fruit-tree">Fruit tree</option>
+                                </select>
+                                <svg class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 sm:w-48">
+                            <label for="sort-by" class="block text-xs font-medium muted mb-1.5">Sort by</label>
+                            <div class="relative">
+                                <select id="sort-by"
+                                    class="w-full h-11.5 appearance-none rounded-xl border border-(--line) text-black bg-white pl-4 pr-10 text-sm font-semibold outline-none cursor-pointer focus:border-deep/40">
+                                    <option value="name-AZ">Name · A to Z</option>
+                                    <option value="name-ZA">Name · Z to A</option>
+                                    <option value="stock-LH">Stock · Low to High</option>
+                                    <option value="price-LH">Price · Low to High</option>
+                                </select>
+                                <svg class="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <button type="button"
+                            class="h-11.5 px-4 rounded-xl border border-(--line) text-black bg-white hover:bg-white/80 inline-flex items-center gap-2 text-sm font-medium shrink-0 cursor-pointer transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 8v4.5M12 16v.01" />
+                            </svg>
+                            Low stock
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mt-5" id="plant_section">
+
+                    <!-- <article class="card bg-white rounded-2xl overflow-hidden flex flex-col">
+                        <div class="relative h-48 bg-[#e6ebe8]">
+                            <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=600&q=80" alt="Aloe vera" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h3 class="font-semibold text-base leading-snug">Aloe vera</h3>
+                                    <p class="muted italic text-xs mt-0.5">Aloe vera</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold mt-0.5">
+                                <span class="w-1.5 h-1.5 rounded-full"></span>10</span>
+                            </div>
+                            <div class="border-t border-(--line) my-4"></div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="muted">Full sun</span>
+                                <span><strong class="font-semibold text-sm">39 DH</strong><span class="muted">/ unit</span></span>
+                            </div>
+                            <div class="flex items-center justify-between mt-4 pt-1">
+                                <span class="text-xs font-medium ">in stock</span>
+                                <div class="flex items-center gap-2.5 muted">
+                                    <button type="button" aria-label="Edit Aloe vera" class="hover:text-ink cursor-pointer">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" aria-label="Delete Aloe vera" class="hover:text-[#e0502a] cursor-pointer">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article> -->
+                    
+                </div>
+            </section>
+            <div id="popup" class="hidden fixed inset-0 z-50 w-full h-full bg-[#010518]/60 backdrop-blur-md backdrop-saturate-150 flex items-center justify-center p-4">
+                <form class="w-full max-w-150 h-fit flex flex-col py-4 sm:py-8 px-6 sm:px-10 bg-[#011802] border border-[#1eff00] rounded-3xl gap-2 sm:gap-2 max-h-[98vh] overflow-y-auto">
+                    <div class="flex items-center justify-between">
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-300 italic">New Plant</h1>
+                        <button type="button" class="close_popup_of_add pb-1 text-gray-200 text-2xl w-10 h-10 bg-[#034404] hover:bg-[#00b712] flex justify-center items-center rounded-3xl cursor-pointer transition">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="plant_name" class="text-gray-400 text-sm uppercase">Plant Name</label>
+                        <input type="text" id="plant_name" placeholder="Enter Plant name" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                        <p id="name_error" class="text-red-500 text-xs uppercase"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="channel_category" class="text-gray-400 text-sm uppercase">Category</label>
+                        <input type="text" id="plant_category" placeholder="Enter Plant category" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                        <p id="category_error" class="text-red-500 text-xs uppercase">pleas</p>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="Exposition" class="text-gray-400 text-sm uppercase">Exposition</label>
+                        <input type="text" id="Exposition" placeholder="Enter Exposition" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                        <p id="Exposition-error" class="text-red-500 text-xs uppercase">pleas</p>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="Quantity" class="text-gray-400 text-sm uppercase">Quantity</label>
+                        <input type="number" id="Quantity" maxlength="3" placeholder="Enter Quantity" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                        <p id="Quantity_error" class="text-red-500 text-xs uppercase">pleas</p>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="plant_unit_price" class="text-gray-400 text-sm uppercase">Unit price</label>
+                        <input type="number" id="plant_unit_price" placeholder="Enter Unit price" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                        <p id="price_error" class="text-red-500 text-xs uppercase">pleas</p>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="plant_image_URL" class="text-gray-400 text-sm uppercase">optional image URL</label>
+                        <input type="url" id="plant_image_URL" placeholder="https://example.com/image.png" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                        <p id="URL_error" class="text-red-500 text-xs uppercase">pleas</p>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-3 pt-2">
+                        <button type="button" class="close_popup_of_add bg-[#F40B0B] hover:bg-gray-600 px-4 py-2 rounded-3xl text-white cursor-pointer transition">
+                            Cancel
+                        </button>
+                        <button type="button" id="save_btn_popup" class="bg-[#0BF423] hover:bg-blue-500 px-5 py-2 rounded-3xl text-white font-semibold cursor-pointer transition">
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div id="edite_popup" class="hidden fixed inset-0 z-50 w-full h-full bg-[#010518]/60 backdrop-blur-md backdrop-saturate-150 flex items-center justify-center p-4">
+                <form class="w-full max-w-150 h-fit flex flex-col py-4 sm:py-8 px-6 sm:px-10 bg-[#011802] border border-[#1eff00] rounded-3xl gap-2 sm:gap-5 max-h-[98vh] overflow-y-auto">
+                    <div class="flex items-center justify-between">
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-300 italic">Edite Plant</h1>
+                        <button type="button" class="close_edite_popup pb-1 text-gray-200 text-2xl w-10 h-10 bg-[#034404] hover:bg-[#00b712] flex justify-center items-center rounded-3xl cursor-pointer transition">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="edite_plant_name" class="text-gray-400 text-sm uppercase">Plant Name</label>
+                        <input required type="text" id="edite_plant_name" placeholder="Enter Plant name" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="edite_plant_category" class="text-gray-400 text-sm uppercase">Category</label>
+                        <input required type="text" id="edite_plant_category" placeholder="Enter Plant category" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="edite_plant_Exposition" class="text-gray-400 text-sm uppercase">Exposition</label>
+                        <input required type="text" id="edite_plant_Exposition" placeholder="Enter Exposition" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="edite_plant_quantity" class="text-gray-400 text-sm uppercase">Quantity</label>
+                        <input required type="number" id="edite_plant_quantity" maxlength="3" placeholder="Enter Quantity" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="edite_plant_price" class="text-gray-400 text-sm uppercase">Unit price</label>
+                        <input required type="number" id="edite_plant_price" placeholder="Enter Unit price" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label for="edite_plant_image_URL" class="text-gray-400 text-sm uppercase">optional image URL</label>
+                        <input required type="url" id="edite_plant_image_URL" placeholder="https://example.com/image.png" class="text-gray-200 bg-[#034404] py-2.5 px-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00b712]">
+                    </div>
+
+                    <div class="flex items-center justify-end gap-3 pt-2">
+                        <button type="button" class="close_edite_popup bg-[#F40B0B] hover:bg-gray-600 px-4 py-2 rounded-3xl text-white cursor-pointer transition">
+                            Cancel
+                        </button>
+                        <button type="button" id="save_edite_popup" class="bg-[#0BF423] hover:bg-blue-500 px-5 py-2 rounded-3xl text-white font-semibold cursor-pointer transition">
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>
