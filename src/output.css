@@ -9,7 +9,6 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-red-500: oklch(63.7% 0.237 25.331);
-    --color-green-500: oklch(72.3% 0.219 149.579);
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-600: oklch(54.6% 0.245 262.881);
     --color-gray-200: oklch(92.8% 0.006 264.531);
@@ -46,7 +45,6 @@
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
-    --blur-xs: 4px;
     --blur-md: 12px;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -353,6 +351,9 @@
   .h-48 {
     height: calc(var(--spacing) * 48);
   }
+  .h-auto {
+    height: auto;
+  }
   .h-fit {
     height: fit-content;
   }
@@ -362,20 +363,8 @@
   .h-screen {
     height: 100vh;
   }
-  .max-h-\[90vh\] {
-    max-height: 90vh;
-  }
-  .max-h-\[95vh\] {
-    max-height: 95vh;
-  }
-  .max-h-\[97vh\] {
-    max-height: 97vh;
-  }
   .max-h-\[98vh\] {
     max-height: 98vh;
-  }
-  .max-h-\[99vh\] {
-    max-height: 99vh;
   }
   .min-h-screen {
     min-height: 100vh;
@@ -419,20 +408,11 @@
   .w-full {
     width: 100%;
   }
-  .max-w-130 {
-    max-width: calc(var(--spacing) * 130);
-  }
-  .max-w-140 {
-    max-width: calc(var(--spacing) * 140);
-  }
   .max-w-150 {
     max-width: calc(var(--spacing) * 150);
   }
   .max-w-375 {
     max-width: calc(var(--spacing) * 375);
-  }
-  .max-w-\[520px\] {
-    max-width: 520px;
   }
   .min-w-0 {
     min-width: 0px;
@@ -508,9 +488,6 @@
   .gap-3 {
     gap: calc(var(--spacing) * 3);
   }
-  .gap-4 {
-    gap: calc(var(--spacing) * 4);
-  }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
@@ -572,9 +549,6 @@
   .border-\[\#1eff00\] {
     border-color: #1eff00;
   }
-  .border-\[\#0929C8\] {
-    border-color: #0929C8;
-  }
   .border-\[\#a9d9bd\] {
     border-color: #a9d9bd;
   }
@@ -599,9 +573,6 @@
   .bg-\[\#023d0b\] {
     background-color: #023d0b;
   }
-  .bg-\[\#010518\] {
-    background-color: #010518;
-  }
   .bg-\[\#010518\]\/60 {
     background-color: color-mix(in oklab, #010518 60%, transparent);
   }
@@ -610,9 +581,6 @@
   }
   .bg-\[\#034404\] {
     background-color: #034404;
-  }
-  .bg-\[\#034404\]\/60 {
-    background-color: color-mix(in oklab, #034404 60%, transparent);
   }
   .bg-\[\#F40B0B\] {
     background-color: #F40B0B;
@@ -625,15 +593,6 @@
   }
   .bg-\[\#f2f7f4\] {
     background-color: #f2f7f4;
-  }
-  .bg-blue-600 {
-    background-color: var(--color-blue-600);
-  }
-  .bg-gray-700 {
-    background-color: var(--color-gray-700);
-  }
-  .bg-red-500 {
-    background-color: var(--color-red-500);
   }
   .bg-white {
     background-color: var(--color-white);
@@ -732,9 +691,6 @@
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
-  }
-  .py-6 {
-    padding-block: calc(var(--spacing) * 6);
   }
   .py-10 {
     padding-block: calc(var(--spacing) * 10);
@@ -930,12 +886,6 @@
     outline-style: none;
   }
   @media (hover: hover) {
-    .hover\:bg-\[\#\#09C81C\]:hover {
-      background-color: ##09C81C;
-    }
-    .hover\:bg-\[\#0dff25\]:hover {
-      background-color: #0dff25;
-    }
     .hover\:bg-\[\#00b712\]:hover {
       background-color: #00b712;
     }
@@ -969,8 +919,14 @@
         background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
       }
     }
+    .hover\:text-\[\#F40B0B\]:hover {
+      color: #F40B0B;
+    }
     .hover\:text-\[\#e0502a\]:hover {
       color: #e0502a;
+    }
+    .hover\:text-\[\#ff0000\]:hover {
+      color: #ff0000;
     }
     .hover\:text-white:hover {
       color: var(--color-white);
@@ -983,14 +939,19 @@
   .focus\:ring-\[\#00b712\]:focus {
     --tw-ring-color: #00b712;
   }
-  .focus\:ring-\[\#0929C8\]:focus {
-    --tw-ring-color: #0929C8;
-  }
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
   }
+  @media (width < 48rem) {
+    .max-md\:hidden {
+      display: none;
+    }
+  }
   @media (width >= 40rem) {
+    .sm\:hidden {
+      display: none;
+    }
     .sm\:w-44 {
       width: calc(var(--spacing) * 44);
     }
@@ -1024,6 +985,14 @@
     }
     .sm\:text-\[44px\] {
       font-size: 44px;
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:hidden {
+      display: none;
+    }
+    .min-md\:hidden {
+      display: none;
     }
   }
   @media (width >= 64rem) {
