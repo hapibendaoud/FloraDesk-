@@ -1,5 +1,5 @@
 import {getDataFromPlanJS, getWeather} from "./api.js";
-
+import { showSkeleton } from "./loading.js";
 
 const plantRegex = {
     name: /^[A-Za-zÀ-ÿ\s'-]{2,40}$/,
@@ -9,7 +9,9 @@ const plantRegex = {
     imageUrl: /^(https?:\/\/)[\w.-]+(?:\.[\w\.-]+)+[\w\-._~:/?#[\]@!$&'()*+,;=]*$/i
 };
 let data;
+updateHeaderDate();
 async function init() {
+    // showSkeleton(8);
     const data_from_localeStorage = JSON.parse(localStorage.getItem("plants"));
     if(data_from_localeStorage === null){
         data = await getDataFromPlanJS();
@@ -18,7 +20,7 @@ async function init() {
     }
 }
 init();
-const plant_section = document.getElementById('plant_section');
+export const plant_section = document.getElementById('plant_section');
 const plant_references = document.getElementById('plant_references');
 const Units_in_stock = document.getElementById('Units_in_stock');
 const Inventory_value = document.getElementById('Inventory_value');
@@ -264,16 +266,36 @@ const temperatureEl = document.getElementById("temperature_2m");
 const windSpeedEl = document.getElementById("wind_speed_10m");
 const precipitationEl = document.getElementById("precipitation");
 const Weather_icon = document.getElementById("Weather_icon");
+displayWeather();
 
 weatherForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const searchedCity = weatherInput.value.trim();
+    if (!searchedCity) return;
 
-    const cityName = weatherInput.value.trim();
+    await displayWeather(searchedCity);
+});
+
+async function displayWeather(searchedCity = null) {
+    let cityName;
+    const savedCity = JSON.parse(localStorage.getItem("lastCity"));
+
+    if (searchedCity) {
+        cityName = searchedCity;
+    } else if (savedCity) {
+        cityName = savedCity;
+        weatherInput.value = savedCity;
+    } else {
+        cityName = weatherInput.value.trim();
+    }
+
     if (!cityName) return;
 
     try {
         const weather = await getWeather(cityName);
         console.log(weather);
+
+        localStorage.setItem("lastCity", JSON.stringify(cityName));
 
         weatherCity.textContent = weather.city;
         temperatureEl.textContent = `${Math.round(weather.current.temperature_2m)}°`;
@@ -319,7 +341,7 @@ weatherForm.addEventListener("submit", async (e) => {
             Weather_icon.innerHTML = `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M22 13.3529C22 15.6958 20.5562 17.7055 18.5 18.5604M14.381 8.02721C14.9767 7.81911 15.6178 7.70588 16.2857 7.70588C16.9404 7.70588 17.5693 7.81468 18.1551 8.01498M7.11616 10.6089C6.8475 10.5567 6.56983 10.5294 6.28571 10.5294C3.91878 10.5294 2 12.4256 2 14.7647C2 16.6611 3.26124 18.2664 5 18.8061M7.11616 10.6089C6.88706 9.9978 6.7619 9.33687 6.7619 8.64706C6.7619 5.52827 9.32028 3 12.4762 3C15.4159 3 17.8371 5.19371 18.1551 8.01498M7.11616 10.6089C7.68059 10.7184 8.20528 10.9374 8.66667 11.2426M18.1551 8.01498C19.0446 8.31916 19.8345 8.83436 20.4633 9.5" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M11 20.3336C11 21.2541 10.3284 22.0002 9.5 22.0002C8.67157 22.0002 8 21.2541 8 20.3336C8 19.8287 8.45122 19.1758 8.85871 18.689C9.19832 18.2833 9.80168 18.2833 10.1413 18.689C10.5488 19.1758 11 19.8287 11 20.3336Z" stroke="#1C274C" stroke-width="1.5"></path> <path d="M16 20.3336C16 21.2541 15.3284 22.0002 14.5 22.0002C13.6716 22.0002 13 21.2541 13 20.3336C13 19.8287 13.4512 19.1758 13.8587 18.689C14.1983 18.2833 14.8017 18.2833 15.1413 18.689C15.5488 19.1758 16 19.8287 16 20.3336Z" stroke="#1C274C" stroke-width="1.5"></path> <path d="M13.5 15.3336C13.5 16.2541 12.8284 17.0002 12 17.0002C11.1716 17.0002 10.5 16.2541 10.5 15.3336C10.5 14.8287 10.9512 14.1758 11.3587 13.689C11.6983 13.2833 12.3017 13.2833 12.6413 13.689C13.0488 14.1758 13.5 14.8287 13.5 15.3336Z" stroke="#1C274C" stroke-width="1.5"></path> </g></svg>`;
         } else if ([95, 96, 99].includes(weather_code)) {
             the_weather_is = "Thunderstorm";
-            Weather_icon.innerHTML = `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M22 13.3529C22 15.2939 21.0091 17.0061 19.5 18.0226M14.381 8.02721C14.9767 7.81911 15.6178 7.70588 16.2857 7.70588C16.9404 7.70588 17.5693 7.81468 18.1551 8.01498M7.11616 10.6089C6.8475 10.5567 6.56983 10.5294 6.28571 10.5294C3.91878 10.5294 2 12.4256 2 14.7647C2 16.0746 2.60178 17.2457 3.54704 18.0226M7.11616 10.6089C6.88706 9.9978 6.7619 9.33687 6.7619 8.64706C6.7619 5.52827 9.32028 3 12.4762 3C15.4159 3 17.8371 5.19371 18.1551 8.01498M7.11616 10.6089C7.68059 10.7184 8.20528 10.9374 8.66667 11.2426M18.1551 8.01498C18.8381 8.24853 19.4623 8.60648 20 9.06141" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M17 19L15 21" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M15 15.5L13 17.5" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M13 20L11 22" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M6 22.3849L10.2857 18.6926H6L10.2857 15" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>`;
+            Weather_icon.innerHTML = `<svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M22 13.3529C22 15.2939 21.0091 17.0061 19.5 18.0226M14.381 8.02721C14.9767 7.81911 15.6178 7.70588 16.2857 7.70588C16.9404 7.70588 17.5693 7.81468 18.1551 8.01498M7.11616 10.6089C6.8475 10.5567 6.56983 10.5294 6.28571 10.5294C3.91878 10.5294 2 12.4256 2 14.7647C2 16.0746 2.60178 17.2457 3.54704 18.0226M7.11616 10.6089C6.88706 9.9978 6.7619 9.33687 6.7619 8.64706C6.7619 5.52827 9.32028 3 12.4762 3C15.4159 3 17.8371 5.19371 18.1551 8.01498M7.11616 10.6089C7.68059 10.7184 8.20528 10.9374 8.66667 11.2426M18.1551 8.01498C19.0446 8.31916 19.8345 8.83436 20 9.06141" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M17 19L15 21" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M15 15.5L13 17.5" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M13 20L11 22" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path> <path d="M6 22.3849L10.2857 18.6926H6L10.2857 15" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>`;
         } else {
             the_weather_is = "Mild conditions";
         }
@@ -329,8 +351,7 @@ weatherForm.addEventListener("submit", async (e) => {
         console.error(error);
         weatherCity.textContent = "City not found";
     }
-});
-
+}
 const search_input_plant = document.getElementById("search_input_plant");
 const category_filter = document.getElementById("category-filter");
 let currentFilter = '';
@@ -360,7 +381,7 @@ function filterByCategory(){
     displayPlant(filtered);
 }
 category_filter.addEventListener("change", (e)=>{
-    console.log(e.target.value);
+    
     const category = e.target.value.toLowerCase();
     if(category === "all"){
         displayPlant(data);
@@ -371,8 +392,36 @@ category_filter.addEventListener("change", (e)=>{
 })
 
 const sort_by = document.getElementById("sort-by");
+let sorted_data;
+
 sort_by.addEventListener("change", (e)=>{
+
     const sort = e.target.value;
-    console.log(sort);
-    
+
+    if (sort === "name-AZ") {
+        sorted_data = data.toSorted((a, b) => a.name.localeCompare(b.name));;
+        displayPlant(sorted_data);
+    } else if(sort === "name-ZA"){
+        sorted_data = data.toSorted((a, b) => b.name.localeCompare(a.name));
+        displayPlant(sorted_data);
+    } else {
+        displayPlant(data);
+    }
 })
+function updateHeaderDate() {
+    const now = new Date();
+    
+    const dayEl = document.getElementById("current_day");
+    const dateEl = document.getElementById("current_date");
+
+    const dayName = now.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+
+    const monthAndDay = now.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric"
+    });
+
+    if (dayEl) dayEl.textContent = dayName;
+    if (dateEl) dateEl.textContent = monthAndDay;
+}
+

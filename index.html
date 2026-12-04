@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="./src/output.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="/images/floraDeskLogo.png">
     <title>FloraDesk</title>
 </head>
 
 <body class="min-h-screen bg-[#f2f7f4]">
     <div class="flex min-h-screen">
         <aside
-            class="lg:flex max-md:hidden w-77.5 shrink-0 flex-col bg-forest text-white p-6 sticky top-0 h-screen bg-[#023d0b]">
+            class="lg:flex max-md:hidden w-70 shrink-0 flex-col bg-forest text-white p-6 sticky top-0 h-screen bg-[#023d0b]">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-lime grid place-items-center">
                     <svg class="w-6 h-6 text-forest text-[#42f57e]" viewBox="0 0 24 24" fill="none"
@@ -64,36 +65,39 @@
 
         <main class="flex-1 min-w-0 px-5 sm:px-8 lg:px-19 py-10 max-w-375 static">
 
-            <header class="flex flex-wrap items-end justify-between gap-6">
-                <div>
-                    <svg class="w-10 h-auto cursor-pointer min-md:hidden" fill="#ffffff" width="64px" height="64px"
-                        version="1.1" viewBox="144 144 512 512" xmlns="http://www.w3.org/2000/svg">
-                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                        <g id="SVGRepo_iconCarrier">
-                            <g>
-                                <path d="m178.01 229.41h443.96v70.109h-443.96z"></path>
-                                <path d="m178.01 364.94h443.96v70.109h-443.96z"></path>
-                                <path d="m178.01 500.48h443.96v70.109h-443.96z"></path>
-                            </g>
+            <header class="flex flex-wrap items-center justify-between gap-6">
+                <!-- <svg class="w-10 h-auto cursor-pointer md:hidden" fill="#ffffff" width="64px" height="64px"
+                    version="1.1" viewBox="144 144 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <g>
+                            <path d="m178.01 229.41h443.96v70.109h-443.96z"></path>
+                            <path d="m178.01 364.94h443.96v70.109h-443.96z"></path>
+                            <path d="m178.01 500.48h443.96v70.109h-443.96z"></path>
                         </g>
-                    </svg>
-                    <div class="eyebrow flex items-center gap-2">
-                        <h1 class="text-4xl sm:text-[44px] font-semibold tracking-tight mt-5 leading-tight">Your
-                            nursery, at
-                            a glance.</h1>
+                    </g>
+                </svg>   -->
+
+                <div class="flex flex-1 flex-wrap items-end justify-between gap-6">
+                    <div>
+                        <h1 class="text-4xl sm:text-[44px] font-semibold tracking-tight leading-tight">
+                            Your nursery, at a glance.
+                        </h1>
                         <p class="muted mt-2">A clear view of everything growing at FloraDesk.</p>
                     </div>
+
                     <div class="flex items-center gap-5">
                         <div class="text-right leading-tight pr-5 border-r border-(--line)">
-                            <div class="muted text-xs tracking-wide">MON</div>
-                            <div class="font-semibold mt-1.5">Nov 30</div>
+                            <div id="current_day" class="muted text-xs tracking-wide"></div>
+                            <div id="current_date" class="font-semibold mt-1.5"></div>
                         </div>
                         <button id="add_btn"
                             class="flex items-center gap-2 bg-deep hover:bg-white/20 hover:text-white cursor-pointer bg-[#0BF42E] text-black font-bold rounded-xl px-6 py-3.5 transition-colors">
                             + Add plant
                         </button>
                     </div>
+                </div>
             </header>
 
             <section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mt-10">
@@ -161,7 +165,7 @@
                                 <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z" />
                                 <circle cx="12" cy="10" r="2.500" />
                             </svg>
-                            <input id="Weather_input" name="Weather_input" type="text" value="safi" aria-label="City"
+                            <input id="Weather_input" name="Weather_input" type="text" aria-label="City"
                                 class="w-full h-11 rounded-lg border border-[#a9d9bd] bg-white/50 px-4 text-sm outline-none focus:ring-2 focus:ring-deep/40">
                         </div>
                         <button id="Weather_search_button" type="submit" aria-label="Search"
@@ -213,19 +217,6 @@
                             </svg><b id="precipitation" class="font-medium text-ink">--</b> mm rain</span>
                     </div>
 
-                    <!-- <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" id="svgrepo-529501">
-                    <path d="M22 13.3529C22 16.0599 20.0726 18.3221 17.5 18.8722M6.28571 19C3.91878 19 2 17.1038 2 14.7647C2 12.4256 3.91878 10.5294 6.28571 10.5294C6.56983 10.5294 6.8475 10.5567 7.11616 10.6089M14.381 8.02721C14.9767 7.81911 15.6178 7.70588 16.2857 7.70588C16.9404 7.70588 17.5693 7.81468 18.1551 8.01498M7.11616 10.6089C6.88706 9.9978 6.7619 9.33687 6.7619 8.64706C6.7619 5.52827 9.32028 3 12.4762 3C15.4159 3 17.8371 5.19371 18.1551 8.01498M7.11616 10.6089C7.68059 10.7184 8.20528 10.9374 8.66667 11.2426M18.1551 8.01498C18.8381 8.24853 19.4623 8.60648 20 9.06141" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M14 19H12L10 19" stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"/>
-                    </symbol></svg>
-                    <svg aria-hidden="true"><use href="#svgrepo-529501" /></svg> -->
-                    <!-- <div class="border-t border-[#a9d9bd] mt-5 pt-4 flex items-center gap-2.5 text-sm font-medium">
-                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M12 21v-8M12 13c0-3 2-5 5-5 0 3-2 5-5 5ZM12 16c0-2-1.500-3.500-4-3.500 0 2 1.500 3.500 4 3.500Z" />
-                        </svg>
-                        Mild conditions — a good day for routine checks.
-                    </div> -->
                 </div>
             </section>
 
@@ -274,6 +265,7 @@
                             <div class="relative">
                                 <select id="sort-by"
                                     class="w-full h-11.5 appearance-none rounded-xl border border-(--line) text-black bg-white pl-4 pr-10 text-sm font-semibold outline-none cursor-pointer focus:border-deep/40">
+                                    <option value="Default" selected>Default</option>
                                     <option value="name-AZ">Name · A to Z</option>
                                     <option value="name-ZA">Name · Z to A</option>
                                     <option value="stock-LH">Stock · Low to High</option>
