@@ -258,8 +258,8 @@ document.querySelectorAll(".close_edite_popup")?.forEach(item=>{
 })
 
 const weatherForm = document.getElementById("Weather_form");
-const weatherInput = document.getElementById("Weather_input");
 const weatherCity = document.getElementById("Weather_city");
+const weatherInput = document.getElementById("Weather_input");
 const temperatureEl = document.getElementById("temperature_2m");
 const windSpeedEl = document.getElementById("wind_speed_10m");
 const precipitationEl = document.getElementById("precipitation");
@@ -331,5 +331,48 @@ weatherForm.addEventListener("submit", async (e) => {
     }
 });
 
+const search_input_plant = document.getElementById("search_input_plant");
+const category_filter = document.getElementById("category-filter");
+let currentFilter = '';
+let categoryFilter = "";
 
+search_input_plant.addEventListener("input", (e)=>{
+    currentFilter = e.target.value.toLowerCase();
+    console.log(currentFilter);
+    filter()
+})
+function filter(){
+    const filtered = data.filter(item =>{
+        return item.name.toLowerCase().includes(currentFilter);
+    })
+    plant_section.innerHTML = "";
+    if (filtered.length === 0) {
+        plant_section.textContent = "The Plants Not Found!! 404.";
+    } else {
+        displayPlant(filtered);
+    }
+}
+function filterByCategory(){
+    const filtered = data.filter(item =>{
+        return item.category.toLowerCase().includes(categoryFilter);
+    })
+    plant_section.innerHTML = "";
+    displayPlant(filtered);
+}
+category_filter.addEventListener("change", (e)=>{
+    console.log(e.target.value);
+    const category = e.target.value.toLowerCase();
+    if(category === "all"){
+        displayPlant(data);
+    } else {
+        categoryFilter = category;
+        filterByCategory()
+    }
+})
 
+const sort_by = document.getElementById("sort-by");
+sort_by.addEventListener("change", (e)=>{
+    const sort = e.target.value;
+    console.log(sort);
+    
+})
