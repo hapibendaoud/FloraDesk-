@@ -1,5 +1,5 @@
 import {getDataFromPlanJS, getWeather} from "./api.js";
-import { showSkeleton } from "./loading.js";
+// import { showSkeleton } from "./loading.js";
 
 const plantRegex = {
     name: /^[A-Za-zÀ-ÿ\s'-]{2,40}$/,
@@ -182,7 +182,7 @@ save_btn_popup?.addEventListener("click", () => {
         image: rawImage || "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=600&q=80"
     };
 
-    data.push(newPlant);
+    data.unshift(newPlant);
     localStorage.setItem("plants", JSON.stringify(data));
 
     displayPlant(data);
@@ -293,7 +293,7 @@ async function displayWeather(searchedCity = null) {
 
     try {
         const weather = await getWeather(cityName);
-        console.log(weather);
+        // console.log(weather);
 
         localStorage.setItem("lastCity", JSON.stringify(cityName));
 
@@ -359,7 +359,7 @@ let categoryFilter = "";
 
 search_input_plant.addEventListener("input", (e)=>{
     currentFilter = e.target.value.toLowerCase();
-    console.log(currentFilter);
+    // console.log(currentFilter);
     filter()
 })
 function filter(){
@@ -425,3 +425,11 @@ function updateHeaderDate() {
     if (dateEl) dateEl.textContent = monthAndDay;
 }
 
+const low_stock_btn = document.getElementById("low_stock_btn")
+low_stock_btn.addEventListener("click", (e)=>{
+    const button = e.currentTarget;
+    if(!button) return;
+    
+    const low_stock_filtered = data.filter(item => item.quantity <= 5);
+    displayPlant(low_stock_filtered);
+})
